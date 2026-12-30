@@ -80,7 +80,7 @@ const AboutSection = () => {
               stories. My work is deeply influenced by my love for adventure.
             </p>
 
-            <div className="mb-4 grid grid-cols-3 rounded-xl border border-white/10 bg-white/[0.02] p-1">
+            <div data-aos="fade-up" className="mb-4 grid grid-cols-3 rounded-xl border border-white/10 bg-white/[0.02] p-1">
               {Object.keys(TABS).map((id) => (
                 <TabButton key={id} selectTab={() => changeTab(id)} active={tab === id}>
                   {id}
@@ -101,7 +101,7 @@ const AboutSection = () => {
                     animate={{ opacity: 1, y: 0, rotate: 0 }}
                     transition={{ type: "spring", delay: i * 0.1 }}
                   >
-                    <motion.button
+                    <motion.button data-aos="fade-up"
                       type="button"
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setOpen(open === item.title ? null : item.title)}
