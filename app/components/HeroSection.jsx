@@ -3,148 +3,181 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import img1 from "../../public/images/himanshubg.png";
 
-const wordsSequence = [" Himanshu", " Student", " Developer", " Photographer"];
-const scrambleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const words = ["Himanshu", "a Student", "a Developer", "a Photographer"];
+const skills = ["Web Development", "Photography", "Videography", "Cinematography"];
+const orbitIcons = ["camera", "code", "clapperboard"];
 
-const ScrambleText = ({ text }) => {
-  const [displayText, setDisplayText] = useState(text);
+const css = `
+.hx-in{animation:hx-up .7s cubic-bezier(.2,.8,.2,1) both}
+.hx-letter{display:inline-block;white-space:pre;animation:hx-letter .5s cubic-bezier(.3,1.5,.5,1) both}
+.hx-bar{transform-origin:left;animation:hx-bar 3s linear both}
+.hx-blob{position:absolute;border-radius:9999px;filter:blur(60px);background:rgba(255,255,255,.09);animation:hx-drift 12s ease-in-out infinite alternate}
+.hx-ring{background:conic-gradient(transparent 35%,#fff,transparent 70%,#71717a,transparent);animation:hx-spin 6s linear infinite}
+.hx-orbit{animation:hx-spin 18s linear infinite}
+.hx-upright{animation:hx-spin 18s linear infinite reverse}
+.hx-float{animation:hx-float 5s ease-in-out infinite}
+.hx-shine{position:relative;overflow:hidden}
+.hx-shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff,transparent);animation:hx-shine 3.5s ease-in-out infinite}
+.hx-marquee{display:flex;width:max-content;animation:hx-slide 30s linear infinite}
+@keyframes hx-up{from{opacity:0;transform:translateY(24px)}}
+@keyframes hx-letter{from{opacity:0;transform:translateY(100%) rotate(12deg)}}
+@keyframes hx-bar{from{transform:scaleX(0)}}
+@keyframes hx-drift{to{transform:translate(60px,40px) scale(1.3)}}
+@keyframes hx-spin{to{transform:rotate(360deg)}}
+@keyframes hx-float{50%{transform:translateY(-8px)}}
+@keyframes hx-shine{60%,100%{left:130%}}
+@keyframes hx-slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){[class*="hx-"],.hx-shine::after{animation:none!important}}
+`;
+
+const terminalLines = [
+  { text: "$ whoami" },
+  { text: "Himanshu: student, developer, photographer" },
+  { text: "$ cat about.txt" },
+  { text: "I shoot the story and build the place where it lives. From photography and film to fast, friendly websites, I bring a creative eye and a developer's care to every project." },
+  { text: "$ ls skills/" },
+  { text: skills.join(" | ") },
+  { text: "$ open links" },
+  { text: "> Contact on LinkedIn", href: "https://www.linkedin.com/in/royal-empire/" },
+  { text: "> Download CV", href: "/Himanshu-Mahaseth-CV.pdf", download: true },
+  { text: "> View my work", href: "#projects" },
+];
+
+// Prints the hero details one line at a time
+const HeroTerminal = ({ open, onClose }) => {
+  const [shown, setShown] = useState(0);
 
   useEffect(() => {
-    let frame = 0;
-    const totalFrames = 12; // Controls how long the scrambling/rolling lasts
-    let animationFrameId;
+    if (!open) return setShown(0);
+    const timer = setInterval(() => setShown((n) => Math.min(n + 1, terminalLines.length)), 280);
+    return () => clearInterval(timer);
+  }, [open]);
 
-    const tick = () => {
-      if (frame >= totalFrames) {
-        setDisplayText(text);
-        return;
-      }
-
-      // Progressively locks characters from left to right as time goes on
-      const progress = frame / totalFrames;
-      const lettersToScrambleStart = Math.floor(text.length * progress);
-
-      const scrambled = text
-        .split("")
-        .map((char, index) => {
-          if (char === " ") return " ";
-          if (index < lettersToScrambleStart) return text[index];
-          // Generates a random character to mimic an increasing value transition
-          return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-        })
-        .join("");
-
-      setDisplayText(scrambled);
-      frame++;
-      animationFrameId = setTimeout(tick, 40); // Controls the speed of character updates
-    };
-
-    tick();
-    return () => clearTimeout(animationFrameId);
-  }, [text]);
-
-  return <>{displayText}</>;
+  return (
+    <div className={`relative min-h-[26rem] transition-all duration-500 ease-in-out [grid-area:1/1] ${open ? "opacity-100" : "invisible opacity-0 scale-[0.6]"}`}>
+      <div className="absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-white/15 bg-black/80 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)]">
+        <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
+          <span className="ml-2 font-mono text-xs text-zinc-500">himanshu@portfolio</span>
+          <button type="button" onClick={onClose} className="ml-auto rounded-lg border border-white/20 px-3 py-1 text-xs text-white hover:bg-white/10">
+            Close
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-4 font-mono text-xs leading-relaxed text-zinc-300 sm:p-8 sm:text-sm">
+          {terminalLines.slice(0, shown).map((line) => (
+            <p key={line.text} className={line.text.startsWith("$") ? "mt-4 font-bold text-white first:mt-0" : "mt-1 break-words"}>
+              {line.href ? (
+                <a href={line.href} download={line.download} target={line.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" onClick={line.href === "#projects" ? onClose : undefined} className="underline underline-offset-4 hover:text-white">
+                  {line.text}
+                </a>
+              ) : (
+                line.text
+              )}
+            </p>
+          ))}
+          <span className="mt-2 inline-block h-4 w-2 animate-pulse bg-white" />
+        </div>
+      </div>
+    </div>
+  );
 };
 
 const HeroSection = () => {
+  const [terminal, setTerminal] = useState(false);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % wordsSequence.length);
-    }, 3000); // Cycles to the next word every 3 seconds
-    return () => clearInterval(interval);
+    const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), 3000);
+    return () => clearInterval(timer);
   }, []);
 
+  const word = words[index];
+  const delay = (s) => ({ animationDelay: `${s}s` });
+  const button =
+    "w-full rounded-xl px-6 py-3 text-center text-sm font-semibold uppercase tracking-wide transition active:scale-95 sm:w-auto";
+
   return (
-    <section className="max-w-screen-2xl mx-auto px-4 py-12 sm:p-12 overflow-hidden flex items-center justify-center min-h-[80vh]">
-      {/* iOS Glass Container Effect */}
-      <div className="w-full bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 sm:p-10 lg:p-14 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)]">
-        
-        {/* Responsive Grid Split */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-          
-          {/* Left Column: Premium Silver Typography Content */}
-          <div className="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left order-2 md:order-1">
-            
-            <h1
-              data-aos="zoom-in"
-              className="text-white mb-6 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter uppercase font-mono inline-flex flex-wrap items-baseline justify-center md:justify-start gap-x-3 w-full leading-none"
-            >
-              <span className="leading-none">Hi I'm</span>
-              <br/>
-              
-              {/* Dynamic Text Container aligned cleanly with baseline rows */}
-              <span className="inline-flex relative normal-case font-sans font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-300 to-zinc-500 text-center md:text-left min-w-[280px] lg:min-w-[340px] items-baseline self-baseline leading-none">
-                <ScrambleText text={wordsSequence[index]} />
+    <section className="mx-auto w-full max-w-6xl px-4 pb-8 pt-24 sm:px-6 lg:px-8">
+      <style>{css}</style>
+      {/* The card and terminal share one spot, so the page doesn't jump */}
+      <div className="grid grid-cols-1">
+      {/* Blur is off on phones to avoid flicker while things animate */}
+      <div className={`min-w-0 transition-all duration-500 ease-in-out [grid-area:1/1] ${terminal ? "invisible opacity-0 scale-[0.6]" : ""} relative isolate overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] px-5 py-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)] sm:p-10 sm:backdrop-blur-xl`}>
+        <div aria-hidden="true" className="hx-blob -left-16 -top-16 -z-10 h-56 w-56" />
+        <div aria-hidden="true" className="hx-blob -bottom-20 right-0 -z-10 h-64 w-64" style={delay(-6)} />
+
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+          <div className="order-2 flex min-w-0 flex-col items-center text-center md:order-1 md:col-span-7 md:items-start md:text-left">
+            <h1 aria-label="Hi, I'm Himanshu" className="hx-in w-full font-black text-white">
+              <span className="block font-mono text-xl uppercase tracking-tight sm:text-2xl">Hi I’m</span>
+              {/* Fixed height and no wrapping, so changing words never move the page */}
+              <span aria-hidden="true" className="mt-2 block h-[1.25em] overflow-hidden whitespace-nowrap text-[clamp(1.75rem,9vw,3rem)] leading-[1.25] tracking-tight md:text-[clamp(2rem,4.5vw,3.25rem)]">
+                {word.split("").map((char, i) => (
+                  <span key={`${index}-${i}`} className="hx-letter" style={delay(i * 0.04)}>
+                    {char}
+                  </span>
+                ))}
               </span>
             </h1>
-            
-            {/* Matte Silver Body Text */}
-            <p
-              data-aos="fade-right"
-              className="text-zinc-400 text-sm sm:text-base lg:text-lg mb-8 text-center md:text-justify leading-relaxed max-w-xl md:max-w-none font-sans tracking-wide"
-            >
-              I’m a versatile professional with a passion for capturing and
-              creating engaging visual content. As a photographer, videographer,
-              and cinematographer, I specialize in bringing stories to life
-              through compelling imagery and dynamic video production. My eye for
-              detail and creative vision help me craft visually stunning content
-              that resonates with audiences. In addition to my work behind the
-              camera, I am also an adept web developer. I blend technical skills
-              with artistic flair to build engaging and user-friendly websites,
-              ensuring that every project not only looks great but performs
-              seamlessly.
+            <div aria-hidden="true" className="mt-2 h-0.5 w-32 overflow-hidden rounded bg-white/10">
+              <div key={index} className="hx-bar h-full bg-white" />
+            </div>
+
+            <p className="hx-in mt-5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base" style={delay(0.15)}>
+              I shoot the story and build the place where it lives. From photography and
+              film to fast, friendly websites, I bring a creative eye and a developer’s
+              care to every project.
             </p>
-            
-            {/* iOS Sleek Button Controls */}
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-center justify-center md:justify-start">
-              <a
-                href="https://www.linkedin.com/in/royal-empire/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto text-center"
-              >
-                <button
-                  data-aos="fade-up"
-                  className="px-8 py-3.5 w-full sm:w-fit rounded-xl bg-gradient-to-b from-white via-zinc-200 to-zinc-400 hover:from-zinc-100 hover:to-zinc-300 text-black font-semibold text-sm tracking-wide uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(255,255,255,0.15)] active:scale-[0.98]"
-                >
-                  Contact
-                </button>
+
+            <div className="hx-in mt-6 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start" style={delay(0.3)}>
+              <a href="https://www.linkedin.com/in/royal-empire/" target="_blank" rel="noopener noreferrer" className={`hx-shine bg-gradient-to-b from-white to-zinc-400 text-black ${button}`}>
+                Contact
               </a>
-              
-              <a
-                href="https://www.instagram.com/himanshumahaseth_/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto text-center"
-              >
-                <button
-                  data-aos="fade-up"
-                  className="px-8 py-3.5 w-full sm:w-fit rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-white border border-white/20 hover:border-white/40 font-semibold text-sm tracking-wide uppercase transition-all duration-300 backdrop-blur-md active:scale-[0.98]"
-                >
-                  Follow on
-                </button>
+              <a href="/Himanshu-Mahaseth-CV.pdf" download className={`border border-white/20 bg-white/5 text-white hover:border-white/50 ${button}`}>
+                Download CV
               </a>
+              <a href="#projects" className={`text-zinc-300 hover:text-white ${button}`}>
+                View work ↓
+              </a>
+              <button type="button" onClick={() => setTerminal(true)} className={`border border-white/20 font-mono text-white hover:bg-white/10 ${button}`}>
+                &gt;_ Terminal
+              </button>
             </div>
           </div>
 
-          {/* Right Column: iOS Profile Image Box */}
-          <div className="md:col-span-5 flex justify-center order-1 md:order-2">
-            <div className="relative w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 rounded-full p-1 bg-gradient-to-b from-white/20 to-transparent shadow-[0_0_50px_rgba(255,255,255,0.05)]">
-              <Image
-                data-aos="fade-up"
-                className="rounded-full object-cover filter contrast-[1.05] brightness-[0.95]"
-                src={img1}
-                alt="Himanshu Profile Picture"
-                fill
-                sizes="(max-width: 768px) 192px, (max-width: 1024px) 288px, 384px"
-                priority
-              />
+          <div className="order-1 flex justify-center py-4 md:order-2 md:col-span-5">
+            <div className="hx-float relative aspect-square w-[min(58vw,13rem)] md:w-full md:max-w-[18rem]">
+              <div aria-hidden="true" className="hx-ring absolute -inset-1.5 rounded-full" />
+              <div className="absolute inset-0 overflow-hidden rounded-full bg-zinc-950">
+                <Image src={img1} alt="Himanshu Profile Picture" fill priority sizes="(max-width: 768px) 208px, 288px" className="object-cover" />
+              </div>
+              {orbitIcons.map((icon, i) => (
+                <div key={icon} aria-hidden="true" className="hx-orbit pointer-events-none absolute -inset-1" style={delay(-i * 6)}>
+                  <div className="absolute left-1/2 top-0 -ml-4 -mt-4 h-8 w-8 sm:-ml-5 sm:-mt-5 sm:h-10 sm:w-10">
+                    <div className="hx-upright flex h-full w-full items-center justify-center rounded-full bg-white shadow-lg" style={delay(-i * 6)}>
+                      <img src={`https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/icons/${icon}.svg`} alt="" width="20" height="20" className="h-4 w-4 sm:h-5 sm:w-5" />
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-
         </div>
+
+        {/* Scrolling skills strip */}
+        <div className="mt-8 overflow-hidden border-t border-white/10 pt-4">
+          <ul className="hx-marquee">
+            {[...skills, ...skills, ...skills, ...skills].map((skill, i) => (
+              <li key={i} aria-hidden={i >= skills.length} className="whitespace-nowrap pr-8 text-xs uppercase tracking-widest text-zinc-500">
+                ✦ {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <HeroTerminal open={terminal} onClose={() => setTerminal(false)} />
       </div>
     </section>
   );
