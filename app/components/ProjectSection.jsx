@@ -6,10 +6,10 @@ const lucide = (name) => `https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/ico
 
 // Add `link: "https://..."` to any project to show "View project".
 const projectsData = [
-  { id: 1, title: "React Portfolio Website", description: "A responsive personal portfolio that presents my skills and work.", icon: devicon("react/react-original") },
-  { id: 2, title: "E-commerce Storefront", description: "An online shop with product listings, search and a cart.", icon: devicon("nextjs/nextjs-original") },
+  { id: 1, title: "React Portfolio Website",link:"https://himanshumahaseth.com.np", description: "A responsive personal portfolio that presents my skills and work.", icon: devicon("react/react-original") },
+  { id: 2, title: "Studio app",link:"https:/studio.himanshumahaseth.com.np", description: "An online studio app with  booking session with all assining professional assingments.", icon: devicon("nextjs/nextjs-original") },
   { id: 3, title: "REST API Backend", description: "A secure server with user accounts and data management.", icon: devicon("nodejs/nodejs-original") },
-  { id: 4, title: "Task Manager App", description: "Plan, organise and track daily tasks on any device.", icon: devicon("firebase/firebase-original") },
+  { id: 4, title: "Poetry WebApp", link:"https://poetrystream.rohitj.com.np/",description: "An poetry sharing platform all automade with like and share with minimal designe ui. ", icon: "/images/poetry.png", },
   { id: 5, title: "Brand Identity", description: "Logo, colours and typography for a consistent brand.", icon: devicon("illustrator/illustrator-plain") },
   { id: 6, title: "Social Media Designs", description: "Matching posts, banners and story graphics.", icon: devicon("photoshop/photoshop-original") },
   { id: 7, title: "UI/UX Design", description: "Clean wireframes and prototypes for web and mobile.", icon: devicon("figma/figma-original") },
