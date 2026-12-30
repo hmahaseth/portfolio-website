@@ -121,6 +121,12 @@ const Footer = () => {
             <p className="text-xs text-zinc-500 mt-1 uppercase tracking-widest font-mono">
               Crafted with Next.js & Tailwind
             </p>
+            <p className="text-sm text-zinc-400 mt-3">
+              Inquiries:{" "}
+              <a href="mailto:contact@himanshumahaseth.com.np" className="break-all text-zinc-200 underline underline-offset-4 transition-colors hover:text-white">
+                contact@himanshumahaseth.com.np
+              </a>
+            </p>
           </div>
 
           {/* Social icons pop in one by one */}
