@@ -116,7 +116,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-7xl w-full mx-auto">
           <div className="text-center md:text-left font-sans tracking-wide">
             <p className="text-sm font-semibold text-zinc-300">
-              &copy; 2027 Himanshu Mahaseth. All rights reserved.
+              &copy;  {new Date().getFullYear()}  Himanshu Mahaseth. All rights reserved.
             </p>
             <p className="text-xs text-zinc-500 mt-1 uppercase tracking-widest font-mono">
               Crafted with Next.js & Tailwind
