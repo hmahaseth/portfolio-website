@@ -297,7 +297,7 @@ export default function StudioPage() {
 
   return (
     <main onPointerMove={spotlight} className="relative min-h-screen overflow-x-hidden bg-black px-4 pb-16 pt-28 text-white antialiased">
-      <style>{css}</style>
+      <style dangerouslySetInnerHTML={{ __html: css }} />
       <div aria-hidden="true" className="st-bar top-0" />
       <div aria-hidden="true" className="st-bar bottom-0" />
 

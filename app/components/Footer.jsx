@@ -18,7 +18,7 @@ const plainHover =
 
 const socials = [
   { label: "GitHub", href: "https://github.com/hmahaseth", icon: "fa-github", hover: plainHover },
-  { label: "Twitter", href: "https://x.com", icon: "fa-twitter", hover: plainHover },
+  { label: "Twitter", href: "https://x.com/thegr8_himanshu", icon: "fa-twitter", hover: plainHover },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/royal-empire/", icon: "fa-linkedin-in", hover: "hover:text-[#0a66c2] hover:border-[#0a66c2]/40 hover:bg-[#0a66c2]/10 hover:shadow-[0_0_15px_rgba(10,102,194,0.2)]" },
   { label: "Instagram", href: "https://www.instagram.com/himanshumahaseth_/", icon: "fa-instagram", hover: "hover:text-[#e1306c] hover:border-[#e1306c]/40 hover:bg-[#e1306c]/10 hover:shadow-[0_0_15px_rgba(225,48,108,0.2)]" },
   { label: "Facebook", href: "https://www.facebook.com/himanshumahaseth8", icon: "fa-facebook-f", hover: "hover:text-[#1877f2] hover:border-[#1877f2]/40 hover:bg-[#1877f2]/10 hover:shadow-[0_0_15px_rgba(24,119,242,0.2)]" },
